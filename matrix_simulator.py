@@ -44,7 +44,8 @@ class MatrixSimulator:
             logo = pygame.image.load(image_file).convert_alpha()
 
             # Scale logo to the matrix pixel size * scale (window size)
-            target_size = ((self.width * self.scale) / 4 , (self.height * self.scale) / 4)
+            size = min(self.width * self.scale, self.height * self.scale) // 2
+            target_size = (size, size)
             logo = pygame.transform.smoothscale(logo, target_size)
 
             # Draw it
